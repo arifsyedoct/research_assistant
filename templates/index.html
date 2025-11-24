@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar - PDF List -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Research Papers</h2>
+                <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('pdf-upload').click()">
+                    + Add PDF
+                </button>
+            </div>
+            <div class="pdf-list" id="pdf-list">
+                {% for pdf in pdfs %}
+                <div class="pdf-item" data-pdf-id="{{ pdf.id }}">
+                    <span class="pdf-name">{{ pdf.display_name }}</span>
+                    <button class="delete-btn" onclick="deletePDF('{{ pdf.id }}')">Delete</button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h1 id="selected-pdf-name">Select a PDF to get started</h1>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="summary">AI Summary Generation</div>
+                <div class="tab" data-tab="qa">Interactive Q&A</div>
+            </div>
+
+            <div class="tab-content">
+                <!-- Summary Tab -->
+                <div class="tab-pane active" id="summary-tab">
+                    <div class="summary-container">
+                        <div class="summary-header">
+                            <h3>AI Summary</h3>
+                            <button class="generate-btn" id="generate-summary-btn" disabled>
+                                Generate Summary
+                            </button>
+                        </div>
+                        <div class="summary-content" id="summary-content">
+                            <div class="summary-placeholder">
+                                Select a PDF and click "Generate Summary" to get an AI-powered summary of the research paper.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Tab -->
+                <div class="tab-pane" id="qa-tab" style="display: none;">
+                    <div class="qa-container">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message assistant">
+                                    <strong>AI Assistant:</strong> Select a PDF and ask me any questions about its content!
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="question-input" placeholder="Ask a question about the research paper..." disabled>
+                                <button id="ask-btn" disabled>Ask</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
